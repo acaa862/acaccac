@@ -1,0 +1,749 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Portofolio Rasya Azzahra Naimatusholihah — Cookie &amp; Bakery Theme</title>
+
+  <!-- Bootstrap 5.3 CSS -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet" />
+  <!-- Bootstrap Icons -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet" />
+  <!-- Google Fonts -->
+  <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+
+  <style>
+    :root {
+      --cookie-light: #f5dfb8;
+      --cookie-cream: #fff3c4;
+      --butter-yellow: #ffd86b;
+      --caramel-brown: #c68b59;
+      --cocoa-dark: #5c3a21;
+      --cocoa-mid: #7d4f2d;
+      --frosting-white: #fffdf7;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      color: var(--cocoa-dark);
+      background: linear-gradient(135deg, #f6e2be 0%, #fcebb6 48%, #ffe17d 100%);
+      background-attachment: fixed;
+      overflow-x: hidden;
+      position: relative;
+    }
+
+    h1, h2, h3, h4, h5, .brand-font {
+      font-family: 'Fredoka', sans-serif;
+    }
+
+    /* Hiasan Latar Belakang Bertema Bakery & Cookies */
+    .bakery-decor {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 0;
+      overflow: hidden;
+    }
+
+    .decor-item {
+      position: absolute;
+      opacity: 0.22;
+      animation: floatDecor 7s ease-in-out infinite;
+    }
+
+    .decor-1 { top: 12%; left: 4%; font-size: 2.2rem; color: var(--cocoa-mid); animation-delay: 0s; }
+    .decor-2 { top: 24%; right: 6%; font-size: 2.5rem; color: #b5651d; animation-delay: 1.5s; }
+    .decor-3 { top: 58%; left: 3%; font-size: 2rem; color: #d4882a; animation-delay: 2.5s; }
+    .decor-4 { top: 75%; right: 5%; font-size: 2.4rem; color: var(--cocoa-mid); animation-delay: 3.5s; }
+    .decor-5 { bottom: 8%; left: 48%; font-size: 1.9rem; color: #b5651d; animation-delay: 4.2s; }
+
+    @keyframes floatDecor {
+      0%, 100% { transform: translateY(0px) rotate(0deg); }
+      50% { transform: translateY(-14px) rotate(10deg); }
+    }
+
+    /* Navbar */
+    .bakery-nav {
+      background: rgba(255, 250, 235, 0.88);
+      backdrop-filter: blur(12px);
+      border-bottom: 2px dashed rgba(125, 79, 45, 0.25);
+      box-shadow: 0 6px 24px rgba(92, 58, 33, 0.08);
+    }
+
+    .navbar-brand {
+      color: var(--cocoa-dark) !important;
+      font-weight: 700;
+      letter-spacing: 0.4px;
+    }
+
+    .nav-link {
+      color: var(--cocoa-mid) !important;
+      font-weight: 600;
+      border-radius: 999px;
+      padding: 0.45rem 0.95rem !important;
+      transition: all 0.25s ease;
+    }
+
+    .nav-link:hover, .nav-link:focus {
+      background: linear-gradient(120deg, var(--cookie-light), var(--butter-yellow));
+      color: var(--cocoa-dark) !important;
+      transform: translateY(-1px);
+    }
+
+    /* Sections */
+    section {
+      position: relative;
+      z-index: 1;
+      padding: 88px 0;
+    }
+
+    .hero-section {
+      min-height: 92vh;
+      display: flex;
+      align-items: center;
+      padding-top: 105px;
+    }
+
+    .section-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.45rem;
+      background: rgba(255, 253, 247, 0.85);
+      border: 1.5px solid rgba(198, 139, 89, 0.45);
+      color: var(--cocoa-mid);
+      padding: 0.35rem 0.95rem;
+      border-radius: 999px;
+      font-size: 0.85rem;
+      font-weight: 700;
+      margin-bottom: 0.85rem;
+    }
+
+    .section-title {
+      color: var(--cocoa-dark);
+      font-weight: 700;
+      position: relative;
+      display: inline-block;
+    }
+
+    .section-title::after {
+      content: "";
+      display: block;
+      width: 68%;
+      height: 6px;
+      margin-top: 8px;
+      border-radius: 999px;
+      background: linear-gradient(90deg, var(--caramel-brown), var(--butter-yellow));
+    }
+
+    /* Cookie Panel Cards */
+    .cookie-panel {
+      background: linear-gradient(160deg, rgba(255, 253, 247, 0.94) 0%, rgba(255, 240, 194, 0.92) 100%);
+      border: 2px solid rgba(198, 139, 89, 0.35);
+      border-radius: 26px;
+      padding: 1.65rem;
+      height: 100%;
+      box-shadow: 0 12px 28px rgba(92, 58, 33, 0.1);
+      transition: transform 0.3s ease, box-shadow 0.3s ease;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .cookie-panel::before {
+      content: "";
+      position: absolute;
+      top: -18px;
+      right: -18px;
+      width: 64px;
+      height: 64px;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(255, 216, 107, 0.55) 0%, transparent 70%);
+    }
+
+    .cookie-panel:hover {
+      transform: translateY(-6px);
+      box-shadow: 0 18px 36px rgba(92, 58, 33, 0.16);
+    }
+
+    .panel-icon {
+      width: 48px;
+      height: 48px;
+      border-radius: 16px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.35rem;
+      color: var(--cocoa-dark);
+      background: linear-gradient(135deg, var(--cookie-light), var(--butter-yellow));
+      border: 1.5px solid rgba(125, 79, 45, 0.25);
+      margin-bottom: 1rem;
+    }
+
+    /* Buttons */
+    .btn-cookie {
+      background: linear-gradient(135deg, var(--cocoa-mid) 0%, #a46836 65%, var(--butter-yellow) 160%);
+      color: #fffdf7;
+      border: none;
+      border-radius: 999px;
+      padding: 0.75rem 1.75rem;
+      font-weight: 700;
+      box-shadow: 0 8px 20px rgba(92, 58, 33, 0.22);
+      transition: all 0.28s ease;
+    }
+
+    .btn-cookie:hover {
+      color: #fffdf7;
+      transform: translateY(-3px) scale(1.02);
+      box-shadow: 0 12px 24px rgba(92, 58, 33, 0.3);
+    }
+
+    .btn-school {
+      background: linear-gradient(135deg, var(--cookie-light), var(--butter-yellow));
+      color: var(--cocoa-dark);
+      border: 1.5px solid rgba(125, 79, 45, 0.35);
+      border-radius: 999px;
+      font-weight: 700;
+      padding: 0.5rem 1.15rem;
+      transition: all 0.25s ease;
+    }
+
+    .btn-school:hover {
+      background: linear-gradient(135deg, var(--butter-yellow), var(--caramel-brown));
+      color: var(--cocoa-dark);
+      transform: translateY(-2px);
+    }
+
+    /* Bakery Hero Animation */
+    .bakery-stage {
+      background: linear-gradient(145deg, rgba(255, 253, 247, 0.92), rgba(255, 229, 143, 0.85));
+      border: 2.5px solid rgba(198, 139, 89, 0.4);
+      border-radius: 34px;
+      padding: 2rem;
+      box-shadow: 0 18px 40px rgba(92, 58, 33, 0.14);
+      position: relative;
+    }
+
+    .cookie-spin {
+      transform-origin: 150px 145px;
+      animation: gentleSpin 16s linear infinite;
+    }
+
+    .steam-line {
+      stroke-dasharray: 28;
+      stroke-dashoffset: 28;
+      animation: steamRise 2.6s ease-in-out infinite;
+    }
+
+    .steam-2 { animation-delay: 0.8s; }
+    .steam-3 { animation-delay: 1.6s; }
+
+    .floating-chip {
+      animation: chipBob 3.2s ease-in-out infinite;
+    }
+    .chip-b { animation-delay: 1s; }
+    .chip-c { animation-delay: 2s; }
+
+    @keyframes gentleSpin {
+      from { transform: rotate(0deg); }
+      to { transform: rotate(360deg); }
+    }
+
+    @keyframes steamRise {
+      0% { stroke-dashoffset: 28; transform: translateY(6px); opacity: 0; }
+      45% { opacity: 0.85; }
+      100% { stroke-dashoffset: -28; transform: translateY(-10px); opacity: 0; }
+    }
+
+    @keyframes chipBob {
+      0%, 100% { transform: translateY(0px); }
+      50% { transform: translateY(-7px); }
+    }
+
+    /* Fade In + Swipe Up Animation */
+    .reveal-item {
+      opacity: 0;
+      transform: translateY(42px);
+      transition: opacity 0.75s cubic-bezier(0.22, 1, 0.36, 1), transform 0.75s cubic-bezier(0.22, 1, 0.36, 1);
+      will-change: opacity, transform;
+    }
+
+    .reveal-item.is-visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* Skill Progress Bars */
+    .cookie-progress {
+      height: 16px;
+      border-radius: 999px;
+      background-color: rgba(125, 79, 45, 0.14);
+      overflow: hidden;
+      border: 1px solid rgba(125, 79, 45, 0.2);
+    }
+
+    .cookie-progress-bar {
+      height: 100%;
+      width: 0%;
+      border-radius: 999px;
+      background: linear-gradient(90deg, #b5651d 0%, var(--caramel-brown) 50%, var(--butter-yellow) 100%);
+      transition: width 1.15s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    /* Form Controls */
+    .form-control.cookie-input {
+      background-color: rgba(255, 253, 247, 0.95);
+      border: 1.8px solid rgba(198, 139, 89, 0.45);
+      border-radius: 16px;
+      padding: 0.75rem 1rem;
+      color: var(--cocoa-dark);
+    }
+
+    .form-control.cookie-input:focus {
+      border-color: var(--cocoa-mid);
+      box-shadow: 0 0 0 0.22rem rgba(255, 216, 107, 0.45);
+    }
+
+    footer {
+      position: relative;
+      z-index: 1;
+      background: rgba(92, 58, 33, 0.08);
+      border-top: 2px dashed rgba(125, 79, 45, 0.25);
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Hiasan Latar Belakang -->
+  <div class="bakery-decor" aria-hidden="true">
+    <i class="bi bi-cookie decor-item decor-1"></i>
+    <i class="bi bi-cup-hot-fill decor-item decor-2"></i>
+    <i class="bi bi-stars decor-item decor-3"></i>
+    <i class="bi bi-cookie decor-item decor-4"></i>
+    <i class="bi bi-heart-fill decor-item decor-5"></i>
+  </div>
+
+  <!-- Navbar -->
+  <nav class="navbar navbar-expand-lg fixed-top bakery-nav">
+    <div class="container">
+      <a class="navbar-brand brand-font fs-4 d-flex align-items-center gap-2" href="#beranda">
+        <i class="bi bi-cookie text-warning-emphasis"></i>
+        <span>Rasya.Bakery</span>
+      </a>
+      <button class="navbar-toggler border-0" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav" aria-controls="navbarNav" aria-expanded="false" aria-label="Toggle navigation">
+        <span class="navbar-toggler-icon"></span>
+      </button>
+      <div class="collapse navbar-collapse justify-content-end" id="navbarNav">
+        <ul class="navbar-nav gap-1 gap-lg-2 align-items-lg-center">
+          <li class="nav-item"><a class="nav-link" href="#beranda">Beranda</a></li>
+          <li class="nav-item"><a class="nav-link" href="#informasi-pribadi">Informasi Pribadi</a></li>
+          <li class="nav-item"><a class="nav-link" href="#prestasi">Prestasi</a></li>
+          <li class="nav-item"><a class="nav-link" href="#jejak-pendidikan">Jejak Pendidikan</a></li>
+          <li class="nav-item"><a class="nav-link" href="#skill">Skill</a></li>
+          <li class="nav-item"><a class="nav-link" href="#hubungi">Hubungi</a></li>
+        </ul>
+      </div>
+    </div>
+  </nav>
+
+  <!-- 1. BERANDA -->
+  <section id="beranda" class="hero-section">
+    <div class="container">
+      <div class="row align-items-center g-5">
+        <div class="col-lg-6">
+          <span class="section-badge">
+            <i class="bi bi-cake2-fill"></i> Portofolio Pendidikan • Cilegon
+          </span>
+          <h1 class="display-4 fw-bold mb-3">
+            Hangatnya Kreasi, Semangat Belajar &amp; Mimpi Medis
+          </h1>
+          <p class="fs-5 mb-2 fw-semibold">
+            Halo! Saya <strong>Rasya Azzahra Naimatusholihah</strong>, siswi berusia 13 tahun dari Cilegon.
+          </p>
+          <p class="mb-4 text-dark-emphasis">
+            Selamat datang di ruang portofolio edukatif saya yang dibalut nuansa manis cookies &amp; bakery—tempat saya merangkum perjalanan akademik, prestasi sains, petikan gitar, serta cita-cita menjadi seorang dokter.
+          </p>
+          <a href="#informasi-pribadi" class="btn btn-cookie btn-lg">
+            Lihat Lebih Lanjut <i class="bi bi-arrow-down-circle ms-1"></i>
+          </a>
+        </div>
+
+        <div class="col-lg-6">
+          <div class="bakery-stage text-center">
+            <svg viewBox="0 0 320 260" class="w-100" style="max-width: 390px;" role="img" aria-label="Animasi bakery dengan cookie berputar dan uap hangat">
+              <!-- Uap hangat -->
+              <path class="steam-line" d="M115 62 Q105 45 118 28" fill="none" stroke="#8b5a2b" stroke-width="4" stroke-linecap="round" />
+              <path class="steam-line steam-2" d="M160 54 Q172 34 158 16" fill="none" stroke="#8b5a2b" stroke-width="4" stroke-linecap="round" />
+              <path class="steam-line steam-3" d="M205 64 Q194 46 208 30" fill="none" stroke="#8b5a2b" stroke-width="4" stroke-linecap="round" />
+
+              <!-- Choco chips melayang -->
+              <circle class="floating-chip" cx="56" cy="82" r="8" fill="#5c3a21" />
+              <circle class="floating-chip chip-b" cx="268" cy="74" r="9" fill="#7d4f2d" />
+              <circle class="floating-chip chip-c" cx="255" cy="198" r="7" fill="#5c3a21" />
+
+              <!-- Piring / loyang -->
+              <ellipse cx="150" cy="218" rx="108" ry="18" fill="#fffdf7" stroke="#c68b59" stroke-width="4" />
+
+              <!-- Cookie berputar -->
+              <g class="cookie-spin">
+                <circle cx="150" cy="145" r="68" fill="#e0a96d" stroke="#7d4f2d" stroke-width="5" />
+                <circle cx="150" cy="145" r="59" fill="none" stroke="#ffd86b" stroke-width="3" stroke-dasharray="10 8" />
+                <circle cx="125" cy="122" r="9" fill="#5c3a21" />
+                <circle cx="174" cy="118" r="8" fill="#5c3a21" />
+                <circle cx="152" cy="146" r="10" fill="#5c3a21" />
+                <circle cx="118" cy="162" r="7.5" fill="#5c3a21" />
+                <circle cx="178" cy="164" r="8.5" fill="#5c3a21" />
+                <circle cx="148" cy="182" r="7" fill="#5c3a21" />
+              </g>
+            </svg>
+            <p class="mt-2 mb-0 fw-semibold small text-dark-emphasis">
+              <i class="bi bi-sparkles me-1"></i> Freshly Baked Portfolio • Manis &amp; Penuh Semangat
+            </p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 2. INFORMASI PRIBADI -->
+  <section id="informasi-pribadi">
+    <div class="container">
+      <div class="mb-5 reveal-item">
+        <h2 class="section-title display-6">Informasi Pribadi</h2>
+      </div>
+
+      <div class="row g-4">
+        <div class="col-md-6 col-lg-4">
+          <div class="cookie-panel reveal-item">
+            <div class="panel-icon"><i class="bi bi-person-heart"></i></div>
+            <h5 class="fw-bold mb-2">Nama</h5>
+            <p class="mb-0 fs-6 fw-medium">Rasya Azzahra Naimatusholihah</p>
+          </div>
+        </div>
+
+        <div class="col-md-6 col-lg-4">
+          <div class="cookie-panel reveal-item">
+            <div class="panel-icon"><i class="bi bi-calendar-heart"></i></div>
+            <h5 class="fw-bold mb-2">Umur</h5>
+            <p class="mb-0 fs-6 fw-medium">13 Tahun</p>
+          </div>
+        </div>
+
+        <div class="col-md-6 col-lg-4">
+          <div class="cookie-panel reveal-item">
+            <div class="panel-icon"><i class="bi bi-geo-alt-fill"></i></div>
+            <h5 class="fw-bold mb-2">Asal</h5>
+            <p class="mb-0 fs-6 fw-medium">Cilegon</p>
+          </div>
+        </div>
+
+        <div class="col-md-6 col-lg-4">
+          <div class="cookie-panel reveal-item">
+            <div class="panel-icon"><i class="bi bi-mortarboard-fill"></i></div>
+            <h5 class="fw-bold mb-2">Sekolah</h5>
+            <p class="mb-0 fs-6 fw-medium">SMPIT Raudhatul Jannah</p>
+          </div>
+        </div>
+
+        <div class="col-md-6 col-lg-4">
+          <div class="cookie-panel reveal-item">
+            <div class="panel-icon"><i class="bi bi-music-note-beamed"></i></div>
+            <h5 class="fw-bold mb-2">Hobi</h5>
+            <p class="mb-0 fs-6 fw-medium">Main Gitar</p>
+          </div>
+        </div>
+
+        <div class="col-md-6 col-lg-4">
+          <div class="cookie-panel reveal-item">
+            <div class="panel-icon"><i class="bi bi-heart-pulse-fill"></i></div>
+            <h5 class="fw-bold mb-2">Cita-Cita</h5>
+            <p class="mb-0 fs-6 fw-medium">Menjadi Dokter</p>
+          </div>
+        </div>
+
+        <div class="col-12">
+          <div class="cookie-panel reveal-item">
+            <div class="panel-icon"><i class="bi bi-journal-text"></i></div>
+            <h5 class="fw-bold mb-2">Latar Belakang (Simpulan)</h5>
+            <p class="mb-0">
+              Siswi asal Cilegon yang tumbuh dengan semangat belajar sains, kecintaan pada musik gitar, serta ketertarikan pada dunia bakery dan kreativitas. Perpaduan rasa ingin tahu, ketekunan akademik, dan empati mendorongnya menyiapkan diri meraih cita-cita sebagai dokter yang bermanfaat bagi sesama.
+            </p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 3. PRESTASI -->
+  <section id="prestasi">
+    <div class="container">
+      <div class="mb-5 reveal-item">
+        <h2 class="section-title display-6">Prestasi</h2>
+      </div>
+
+      <div class="row g-4">
+        <div class="col-lg-6">
+          <div class="cookie-panel reveal-item">
+            <div class="panel-icon"><i class="bi bi-trophy-fill"></i></div>
+            <span class="badge rounded-pill text-bg-warning mb-2">Ajang Internasional • 2026</span>
+            <h4 class="fw-bold mb-2">Bronze Medal — Kategori Cadet</h4>
+            <p class="mb-0 fw-semibold text-dark-emphasis">
+              International Kangaroo Science Contest (IKSC) 2026
+            </p>
+          </div>
+        </div>
+
+        <div class="col-lg-6">
+          <div class="cookie-panel reveal-item">
+            <div class="panel-icon"><i class="bi bi-lightbulb-fill"></i></div>
+            <h4 class="fw-bold mb-2">Simpulan Deskripsi Prestasi</h4>
+            <p class="mb-0">
+              Meraih medali perunggu pada kategori Cadet di International Kangaroo Science Contest (IKSC) 2026 menunjukkan kemampuan analisis sains, logika pemecahan masalah, serta ketelitian berpikir kompetitif di tingkat internasional sejak usia muda.
+            </p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 4. JEJAK PENDIDIKAN -->
+  <section id="jejak-pendidikan">
+    <div class="container">
+      <div class="mb-5 reveal-item">
+        <h2 class="section-title display-6">Jejak Pendidikan</h2>
+      </div>
+
+      <div class="row g-4">
+        <!-- TK -->
+        <div class="col-md-6 col-lg-4">
+          <div class="cookie-panel reveal-item d-flex flex-column">
+            <div class="panel-icon"><i class="bi bi-brightness-high-fill"></i></div>
+            <span class="text-uppercase small fw-bold text-dark-emphasis mb-1">Taman Kanak-Kanak (TK)</span>
+            <h4 class="fw-bold mb-3">TKIT Daarun Nahl</h4>
+            <p class="mb-4 flex-grow-1">
+              Menjadi langkah awal yang ceria dalam mengenal huruf, angka, adab sehari-hari, serta keberanian berekspresi di lingkungan belajar yang hangat dan penuh kasih sayang.
+            </p>
+            <div>
+              <a href="https://tkitdaarunnahl.carrd.co/" target="_blank" rel="noopener noreferrer" class="btn btn-school">
+                Website Sekolah <i class="bi bi-box-arrow-up-right ms-1"></i>
+              </a>
+            </div>
+          </div>
+        </div>
+
+        <!-- SD -->
+        <div class="col-md-6 col-lg-4">
+          <div class="cookie-panel reveal-item d-flex flex-column">
+            <div class="panel-icon"><i class="bi bi-pencil-square"></i></div>
+            <span class="text-uppercase small fw-bold text-dark-emphasis mb-1">Sekolah Dasar (SD)</span>
+            <h4 class="fw-bold mb-3">SDIT Al-Hanif</h4>
+            <p class="mb-4 flex-grow-1">
+              Membentuk pondasi akademik, kebiasaan membaca dan berhitung, serta karakter disiplin dan akhlak terpuji yang menguatkan rasa percaya diri untuk melangkah ke jenjang berikutnya.
+            </p>
+            <div>
+              <a href="https://web.sditalhanif.sch.id/" target="_blank" rel="noopener noreferrer" class="btn btn-school">
+                Website Sekolah <i class="bi bi-box-arrow-up-right ms-1"></i>
+              </a>
+            </div>
+          </div>
+        </div>
+
+        <!-- SMP -->
+        <div class="col-md-6 col-lg-4">
+          <div class="cookie-panel reveal-item d-flex flex-column">
+            <div class="panel-icon"><i class="bi bi-backpack2-fill"></i></div>
+            <span class="text-uppercase small fw-bold text-dark-emphasis mb-1">Sekolah Menengah Pertama (SMP)</span>
+            <h4 class="fw-bold mb-3">SMPIT Raudhatul Jannah</h4>
+            <p class="mb-4 flex-grow-1">
+              Tempat mengasah kemandirian, prestasi sains dan akademik, serta mengembangkan minat dan bakat pribadi sebagai bekal menuju cita-cita mulia menjadi seorang dokter.
+            </p>
+            <div>
+              <a href="https://smpit.raudhatuljannah.or.id/" target="_blank" rel="noopener noreferrer" class="btn btn-school">
+                Website Sekolah <i class="bi bi-box-arrow-up-right ms-1"></i>
+              </a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 5. SKILL -->
+  <section id="skill">
+    <div class="container">
+      <div class="mb-5 reveal-item">
+        <h2 class="section-title display-6">Skill</h2>
+      </div>
+
+      <div class="cookie-panel reveal-item" id="skills-container">
+        <div class="row g-4">
+          <div class="col-md-6">
+            <div class="d-flex justify-content-between fw-bold mb-1">
+              <span><i class="bi bi-cake2 me-1"></i> Bakery</span>
+              <span>80%</span>
+            </div>
+            <div class="cookie-progress">
+              <div class="cookie-progress-bar" data-skill="80"></div>
+            </div>
+          </div>
+
+          <div class="col-md-6">
+            <div class="d-flex justify-content-between fw-bold mb-1">
+              <span><i class="bi bi-music-note me-1"></i> Guitar</span>
+              <span>75%</span>
+            </div>
+            <div class="cookie-progress">
+              <div class="cookie-progress-bar" data-skill="75"></div>
+            </div>
+          </div>
+
+          <div class="col-md-6">
+            <div class="d-flex justify-content-between fw-bold mb-1">
+              <span><i class="bi bi-palette me-1"></i> Desain</span>
+              <span>50%</span>
+            </div>
+            <div class="cookie-progress">
+              <div class="cookie-progress-bar" data-skill="50"></div>
+            </div>
+          </div>
+
+          <div class="col-md-6">
+            <div class="d-flex justify-content-between fw-bold mb-1">
+              <span><i class="bi bi-activity me-1"></i> Olahraga</span>
+              <span>75%</span>
+            </div>
+            <div class="cookie-progress">
+              <div class="cookie-progress-bar" data-skill="75"></div>
+            </div>
+          </div>
+
+          <div class="col-md-12">
+            <div class="d-flex justify-content-between fw-bold mb-1">
+              <span><i class="bi bi-journal-check me-1"></i> Akademik</span>
+              <span>88%</span>
+            </div>
+            <div class="cookie-progress">
+              <div class="cookie-progress-bar" data-skill="88"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 6. PANEL HUBUNGI -->
+  <section id="hubungi">
+    <div class="container">
+      <div class="mb-5 reveal-item">
+        <h2 class="section-title display-6">Panel Hubungi</h2>
+      </div>
+
+      <div class="row justify-content-center">
+        <div class="col-lg-8">
+          <div class="cookie-panel reveal-item">
+            <p class="mb-4">
+              Kirimkan pesan edukatif, apresiasi, atau sapaanmu. 
+            </p>
+
+            <form id="contactForm">
+              <div class="mb-3">
+                <label for="senderEmail" class="form-label fw-bold">Email Pengirim</label>
+                <input
+                  type="email"
+                  class="form-control cookie-input"
+                  id="senderEmail"
+                  placeholder="nama@email.com"
+                  required
+                />
+              </div>
+
+              <div class="mb-4">
+                <label for="messageText" class="form-label fw-bold">Pesan</label>
+                <textarea
+                  class="form-control cookie-input"
+                  id="messageText"
+                  rows="4"
+                  placeholder="Tulis pesanmu di sini..."
+                  required
+                ></textarea>
+              </div>
+
+              <button type="submit" class="btn btn-cookie">
+                <i class="bi bi-send-fill me-1"></i> Kirim Pesan
+              </button>
+            </form>
+
+            <div id="contactFeedback" class="alert alert-warning mt-3 d-none rounded-4 mb-0" role="alert"></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <footer class="py-4 text-center">
+    <div class="container">
+      <p class="mb-0 fw-semibold">
+        <i class="bi bi-cookie me-1"></i> Portofolio Rasya Azzahra Naimatusholihah • Tema Cookies &amp; Bakery (Bootstrap 5.3)
+      </p>
+    </div>
+  </footer>
+
+  <!-- Bootstrap 5.3 JS -->
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+  <script>
+    // Animasi Fade In + Swipe Up saat masuk viewport
+    const revealElements = document.querySelectorAll('.reveal-item');
+    const revealObserver = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add('is-visible');
+            revealObserver.unobserve(entry.target);
+          }
+        });
+      },
+      { threshold: 0.14 }
+    );
+    revealElements.forEach((el) => revealObserver.observe(el));
+
+    // Animasi bar skill saat bagian skill terlihat
+    const skillsContainer = document.getElementById('skills-container');
+    if (skillsContainer) {
+      const skillObserver = new IntersectionObserver(
+        (entries) => {
+          entries.forEach((entry) => {
+            if (entry.isIntersecting) {
+              entry.target.querySelectorAll('.cookie-progress-bar').forEach((bar) => {
+                bar.style.width = `${bar.dataset.skill}%`;
+              });
+              skillObserver.unobserve(entry.target);
+            }
+          });
+        },
+        { threshold: 0.25 }
+      );
+      skillObserver.observe(skillsContainer);
+    }
+
+    // Pengiriman pesan melalui mailto ke email tujuan yang dikonfigurasi
+    const RECIPIENT_EMAIL = 'acanaima13@gmail.com'; // Ganti dengan alamat email tujuan
+    const contactForm = document.getElementById('contactForm');
+    const contactFeedback = document.getElementById('contactFeedback');
+
+    contactForm.addEventListener('submit', (e) => {
+      e.preventDefault();
+      const sender = document.getElementById('senderEmail').value.trim();
+      const message = document.getElementById('messageText').value.trim();
+
+      const subject = encodeURIComponent(`Pesan Portofolio dari ${sender}`);
+      const body = encodeURIComponent(`Dari: ${sender}\n\nPesan:\n${message}`);
+      window.location.href = `mailto:${encodeURIComponent(RECIPIENT_EMAIL)}?subject=${subject}&body=${body}`;
+
+      contactFeedback.classList.remove('d-none');
+      contactFeedback.textContent = `Draft email siap dikirim dari ${sender} ke ${RECIPIENT_EMAIL}. Jika aplikasi email tidak terbuka otomatis, salin pesan Anda dan kirim secara manual.`;
+    });
+  </script>
+</body>
+</html>
